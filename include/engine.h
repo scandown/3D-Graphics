@@ -14,5 +14,3 @@
 #include "user/input.h"
 #include "user/sprite.h"
 #include "user/instanced_positions.h"
-
-extern jmp_buf error;

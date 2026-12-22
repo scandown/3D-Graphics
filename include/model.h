@@ -6,6 +6,24 @@
 
 #include "glad/glad.h"
 #include "uniform.h"
+
+
+#include "binary_tree.h"
+#include "texture.h"
+#include "stb_ds.h"
+#include "user/global_defines.h"
+
+#include "external.h"
+
+
+typedef enum {
+	VBO_VERTEX = 0,
+	VBO_UV = 1,
+	VBO_NORMAL = 2,
+	VBO_I_POSITION = 3,
+	VBO_I_UV = 4,
+} Buffer_Object_Index;
+
 typedef struct {
 	Uniform uniform;
 	unsigned int texture;
@@ -22,23 +40,6 @@ typedef struct {
 } Model;
 
 
-#include "binary_tree.h"
-#include "texture.h"
-#include "stb_ds.h"
-#include "user/global_defines.h"
-
-
-typedef enum {
-	VBO_VERTEX = 0,
-	VBO_UV = 1,
-	VBO_NORMAL = 2,
-	VBO_I_POSITION = 3,
-	VBO_I_UV = 4,
-} Buffer_Object_Index;
-
-
-
-#include "engine.h"
 
 bool get_similar_index(vec3 *vertex_array, vec2 *uv_array, vec3 *normal_array,
 		       vec3 *out_vertex_array, vec2 *out_uv_array, vec3 *out_normal_array,

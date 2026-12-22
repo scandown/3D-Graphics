@@ -5,7 +5,7 @@
 #include "glad/glad.h"
 #include <stdbool.h>
 
-#include "engine.h"
+#include "external.h"
 
 
 unsigned int texture_init(GLenum format, char *name);
