@@ -117,9 +117,12 @@ int main() {
 		program_set_id(program);
 
 		glDisable(GL_DEPTH_TEST);
+		camera_setup_2D(cam, 640, 360);
+		/*
 		matrix_init(cam, "2D", 640, 360);
 		camera_rotate(cam, -90, 0);
 		uniform_send_to_gpu(&cam->view_uniform, "view");
+		*/
 		static float scroll = 0;
 		scroll += 1 * delta;
 		scroll = scroll >= 1 ? 0 : scroll;
@@ -131,10 +134,7 @@ int main() {
 
 		program_set_id(program3D);
 		key_input(window, cam, 10 * delta);
-		matrix_init(cam, "3D", 640, 360);
-		camera_rotate(cam, cam->yaw, cam->pitch);
-		
-		uniform_send_to_gpu(&cam->view_uniform, "view");
+		camera_setup_3D(cam, 640, 360);
 
 		static float angle = 0;
 		angle += 0.0001;
@@ -144,9 +144,7 @@ int main() {
 
 
 		program_set_id(program);
-		matrix_init(cam, "3D", 640, 360);
-		camera_rotate(cam, cam->yaw, cam->pitch);
-		uniform_send_to_gpu(&cam->view_uniform, "view");
+		camera_setup_3D(cam, 640, 360);
 		float new_scroll = 0;
 		uniform_apply(&new_scroll, UNIFORM_FLOAT1, "scroll");
 		sprite_draw(&spr, (vec3){0, 0, 0}, 3);
