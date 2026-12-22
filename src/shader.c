@@ -1,7 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 #include "shader.h"
 
 
@@ -95,7 +91,7 @@ char *read_file(char *file_location) {
 }
 
 
-unsigned int program_init(jmp_buf error, char *vertex_shader, char *fragment_shader) {
+unsigned int program_init(char *vertex_shader, char *fragment_shader) {
 	unsigned int vertex_shader_id = shader_create(vertex_shader, GL_VERTEX_SHADER);
 	unsigned int fragment_shader_id = shader_create(fragment_shader, GL_FRAGMENT_SHADER);
 

@@ -17,9 +17,9 @@
 
 #define num_inst 3
 
+jmp_buf error;
 
 int main() {
-	jmp_buf error;
 	if (setjmp(error)) {
 		printf("Error Detected!\n");
 		return 1;
@@ -42,24 +42,24 @@ int main() {
 	RGFW_window_showMouse(window, false);
 	RGFW_window_captureRawMouse(window, RGFW_TRUE);
 
-	unsigned int program = program_init(error, "src/user/vertex_in.glsl", "src/user/textured.glsl");
-	unsigned int program3D = program_init(error, "src/user/vertex.glsl", "src/user/red.glsl");
+	unsigned int program = program_init("src/user/vertex_in.glsl", "src/user/textured.glsl");
+	unsigned int program3D = program_init("src/user/vertex.glsl", "src/user/red.glsl");
 
 
 
 	vec3 instanced_positions[num_inst] = {{100, 0, 0}, {36, 0, 0}, {10, 0, 0}};
 	vec2 instanced_spr_num[num_inst] = {{0, 0}, {0, 0}, {0, 1}};
 
-	Model rocky = obj_load(error, "assets/cube.obj");
+	Model rocky = obj_load("assets/cube.obj");
 
 
 
 
-	Sprite spr = sprite_init(error, 1, "assets/smiley.png", 16, 16);
+	Sprite spr = sprite_init(1, "assets/smiley.png", 16, 16);
 	buffers_gen_and_init(&spr.plane);
 	instanced_buffers_init(&spr.plane, instanced_positions, instanced_spr_num, num_inst, true);
 
-	Sprite grid = sprite_init(error, 1, "assets/grid.png", 640, 360);
+	Sprite grid = sprite_init(1, "assets/grid.png", 640, 360);
 	for (int i = 0; i < arrlen(grid.plane.uv_array); ++i) {
 		grid.plane.uv_array[i][0] *= 20.0 / (640 / 360);
 		grid.plane.uv_array[i][1] *= 20.0;
@@ -69,7 +69,7 @@ int main() {
 
 
 
-	model_init(error, &rocky, "assets/smiley.png");
+	model_init(&rocky, "assets/smiley.png");
 	buffers_gen_and_init(&rocky);
 
 

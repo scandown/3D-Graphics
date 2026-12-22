@@ -1,7 +1,5 @@
 #include "model.h"
 
-
-
 // If you cant find the vertex, normal and uv in the new vertex array then
 // set index to i in the for loop
 
@@ -48,7 +46,7 @@ bool get_similar_index(vec3 *vertex_array, vec2 *uv_array, vec3 *normal_array,
 }
 
 
-Model obj_load(jmp_buf error, char *model_name) {
+Model obj_load(char *model_name) {
 	Model model = {0};
 	FILE *fptr = fopen(model_name, "r");
 	if (fptr == NULL) {

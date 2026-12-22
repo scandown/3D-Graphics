@@ -1,13 +1,13 @@
 #include "user/sprite.h"
 
-Sprite sprite_init(jmp_buf error, unsigned int scale, char *texture_location, float width, float height) {
+Sprite sprite_init(unsigned int scale, char *texture_location, float width, float height) {
 
 	Sprite sprite;
 
 	Model plane = {0};
 	sprite_generate_model(&plane, width, height);
 
-	model_init(error, &plane, texture_location);
+	model_init(&plane, texture_location);
 	glm_mat4_scale(plane.uniform.value.m4, scale);
 	sprite.plane = plane;
 

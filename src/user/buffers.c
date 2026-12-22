@@ -82,9 +82,9 @@ void model_draw(Model *model, vec3 pos, unsigned int program, unsigned int insta
 	glDrawArraysInstanced(GL_TRIANGLES, 0, arrlen(model->vertex_array), instance_amount);
 }
 
-void model_init(jmp_buf error, Model *model, char *texture_location) {
+void model_init(Model *model, char *texture_location) {
 
-	unsigned int texture = texture_init(error, GL_RGBA, texture_location);
+	unsigned int texture = texture_init(GL_RGBA, texture_location);
 
 	glm_mat4_identity(model->uniform.value.m4);
 	model->uniform.type = UNIFORM_MAT4;

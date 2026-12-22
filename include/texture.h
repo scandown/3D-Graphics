@@ -5,5 +5,7 @@
 #include "glad/glad.h"
 #include <stdbool.h>
 
+#include "engine.h"
 
-unsigned int texture_init(jmp_buf error, GLenum format, char *name);
+
+unsigned int texture_init(GLenum format, char *name);
