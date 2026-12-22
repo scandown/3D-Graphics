@@ -14,8 +14,8 @@ Sprite sprite_init(unsigned int scale, char *texture_location, float width, floa
 	return sprite;
 }
 
-void sprite_draw(Sprite *sprite, vec3 pos, unsigned int program, int instance_amount) {
-	model_draw(&sprite->plane, pos, program, instance_amount);
+void sprite_draw(Sprite *sprite, vec3 pos, int instance_amount) {
+	model_draw(&sprite->plane, pos, instance_amount);
 }
 
 

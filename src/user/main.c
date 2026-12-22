@@ -18,6 +18,7 @@
 #define num_inst 3
 
 jmp_buf error;
+int program_current = 0;
 
 int main() {
 	if (setjmp(error)) {
@@ -113,42 +114,45 @@ int main() {
 	        glClearColor(0.1, 0.1, 0.2, 1);
 		RGFW_pollEvents();
 
+		program_set_id(program);
+
 		glDisable(GL_DEPTH_TEST);
-		glUseProgram(program);
-		matrix_init(cam, program, "2D", 640, 360);
+		matrix_init(cam, "2D", 640, 360);
 		camera_rotate(cam, -90, 0);
-		uniform_send_to_gpu(&cam->view_uniform, program, "view");
+		uniform_send_to_gpu(&cam->view_uniform, "view");
 		static float scroll = 0;
 		scroll += 1 * delta;
 		scroll = scroll >= 1 ? 0 : scroll;
-		uniform_apply(&scroll, UNIFORM_FLOAT1, program, "scroll");
-		sprite_draw(&grid, (vec3){30, 0, 0}, program, 1);
+		uniform_apply(&scroll, UNIFORM_FLOAT1, "scroll");
+		sprite_draw(&grid, (vec3){30, 0, 0}, 1);
 
 		glEnable(GL_DEPTH_TEST);
 
-		glUseProgram(program3D);
+
+		program_set_id(program3D);
 		key_input(window, cam, 10 * delta);
-		matrix_init(cam, program3D, "3D", 640, 360);
+		matrix_init(cam, "3D", 640, 360);
 		camera_rotate(cam, cam->yaw, cam->pitch);
 		
-		uniform_send_to_gpu(&cam->view_uniform, program3D, "view");
+		uniform_send_to_gpu(&cam->view_uniform, "view");
 
 		static float angle = 0;
 		angle += 0.0001;
-		uniform_apply(&angle, UNIFORM_FLOAT1, program3D, "angle");
+		uniform_apply(&angle, UNIFORM_FLOAT1, "angle");
 
-		model_draw(&rocky, (vec3){0, 0, 0}, program3D, 1);
+		model_draw(&rocky, (vec3){0, 0, 0}, 1);
 
-		glUseProgram(program);
-		matrix_init(cam, program, "3D", 640, 360);
+
+		program_set_id(program);
+		matrix_init(cam, "3D", 640, 360);
 		camera_rotate(cam, cam->yaw, cam->pitch);
-		uniform_send_to_gpu(&cam->view_uniform, program, "view");
+		uniform_send_to_gpu(&cam->view_uniform, "view");
 		float new_scroll = 0;
-		uniform_apply(&new_scroll, UNIFORM_FLOAT1, program, "scroll");
-		sprite_draw(&spr, (vec3){0, 0, 0}, program, 3);
+		uniform_apply(&new_scroll, UNIFORM_FLOAT1, "scroll");
+		sprite_draw(&spr, (vec3){0, 0, 0}, 3);
+
 
 		RGFW_window_swapBuffers_OpenGL(window);
-
 	}
 
 	

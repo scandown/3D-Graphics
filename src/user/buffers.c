@@ -71,11 +71,11 @@ void model_delete_buffers(Model *model) {
 	arrfree(model->uv_array);
 }
 
-void model_draw(Model *model, vec3 pos, unsigned int program, unsigned int instance_amount) {
+void model_draw(Model *model, vec3 pos, unsigned int instance_amount) {
 	glm_vec3_copy(pos, model->pos);
 	glm_vec3_copy(model->pos, model->uniform.value.m4[3]);
 	model->uniform.value.m4[3][3] = 1;
-	uniform_send_to_gpu(&model->uniform, program, "model");
+	uniform_send_to_gpu(&model->uniform, "model");
 
 	glBindTexture(GL_TEXTURE_2D, model->texture);
 	glBindVertexArray(model->VAO);
@@ -89,4 +89,9 @@ void model_init(Model *model, char *texture_location) {
 	glm_mat4_identity(model->uniform.value.m4);
 	model->uniform.type = UNIFORM_MAT4;
 	model->texture = texture;
+}
+
+void program_set_id(unsigned int program) {
+	program_current = program;
+	glUseProgram(program);
 }

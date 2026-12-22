@@ -17,6 +17,6 @@ typedef struct {
 } Sprite;
 
 Sprite sprite_init(unsigned int scale, char *texture_location, float width, float height);
-void sprite_draw(Sprite *sprite, vec3 pos, unsigned int program, int instance_amount);
+void sprite_draw(Sprite *sprite, vec3 pos, int instance_amount);
 void sprite_delete(Sprite *sprite);
 void sprite_generate_model(Model *model, float width, float height);

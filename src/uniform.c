@@ -48,8 +48,8 @@ Uniform uniform_set_data(void *value, Uniform_Type type) {
 }
 
 
-void uniform_send_to_gpu(Uniform *uniform, unsigned int program, char *name) {
-	uniform->location = glGetUniformLocation(program, name);
+void uniform_send_to_gpu(Uniform *uniform, char *name) {
+	uniform->location = glGetUniformLocation(program_current, name);
 
 	switch (uniform->type) {
 		case UNIFORM_FLOAT1:
@@ -91,7 +91,7 @@ void uniform_send_to_gpu(Uniform *uniform, unsigned int program, char *name) {
 	}
 }
 
-void uniform_apply(void *data, Uniform_Type type, unsigned int program, char *name) {
+void uniform_apply(void *data, Uniform_Type type, char *name) {
 	Uniform uniform = uniform_set_data(data, type);
-	uniform_send_to_gpu(&uniform, program, name);
+	uniform_send_to_gpu(&uniform, name);
 }

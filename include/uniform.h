@@ -3,6 +3,8 @@
 #include "glad/glad.h"
 #include "cglm/cglm.h"
 
+#include "external.h"
+
 
 typedef enum {
     UNIFORM_FLOAT1,
@@ -41,5 +43,5 @@ typedef struct Uniform{
 } Uniform;
 
 Uniform uniform_set_data(void *value, Uniform_Type type);
-void uniform_send_to_gpu(Uniform *uniform, unsigned int program, char *name);
-void uniform_apply(void *data, Uniform_Type type, unsigned int program, char *name);
+void uniform_send_to_gpu(Uniform *uniform, char *name);
+void uniform_apply(void *data, Uniform_Type type, char *name);
