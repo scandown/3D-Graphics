@@ -9,4 +9,4 @@
 
 
 unsigned int texture_init(GLenum format, char *name);
-void texture_set_image_data(unsigned char *data, GLenum format, unsigned int width, unsigned int height, unsigned int texture_id);
+void texture_set_data(unsigned char *data, GLenum format, unsigned int width, unsigned int height, unsigned int texture_id);

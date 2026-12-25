@@ -18,13 +18,13 @@ unsigned int texture_init(GLenum format, char *name) {
 
 	unsigned int texture = 0;
 	glGenTextures(1, &texture);
-	texture_set_image_data(data, format, width, height, texture);
+	texture_set_data(data, format, width, height, texture);
 	stbi_image_free(data);
 	
 	return texture;
 }
 
-void texture_set_image_data(unsigned char *data, GLenum format, unsigned int width, unsigned int height, unsigned int texture_id) {
+void texture_set_data(unsigned char *data, GLenum format, unsigned int width, unsigned int height, unsigned int texture_id) {
 	glBindTexture(GL_TEXTURE_2D, texture_id);
 
 	glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
