@@ -16,15 +16,15 @@ unsigned int texture_init(GLenum format, char *name) {
 		longjmp(error, 1);
 	}
 
-	unsigned int texture = texture_generate(data, format, width, height);
+	unsigned int texture = 0;
+	glGenTextures(1, &texture);
+	texture_set_image_data(data, format, width, height, texture);
 	stbi_image_free(data);
 	
 	return texture;
 }
 
-unsigned int texture_generate(unsigned char *data, GLenum format, unsigned int width, unsigned int height) {
-	unsigned int texture_id;
-	glGenTextures(1, &texture_id);
+void texture_set_image_data(unsigned char *data, GLenum format, unsigned int width, unsigned int height, unsigned int texture_id) {
 	glBindTexture(GL_TEXTURE_2D, texture_id);
 
 	glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
@@ -35,6 +35,4 @@ unsigned int texture_generate(unsigned char *data, GLenum format, unsigned int w
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 	glBindTexture(GL_TEXTURE_2D, 0);
-
-	return texture_id;
 }
