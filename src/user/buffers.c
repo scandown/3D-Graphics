@@ -63,6 +63,7 @@ void instanced_buffers_init(Model *model, vec3 *instance_pos, vec2 *instance_uv,
 void model_delete_buffers(Model *model) {
 	glDeleteVertexArrays(1, &model->VAO);
 	glDeleteBuffers(arrlen(model->VBO_array), model->VBO_array);
+	glDeleteTextures(1, &model->texture);
 
 	arrfree(model->VBO_array);
 
